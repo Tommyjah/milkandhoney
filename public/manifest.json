@@ -1,0 +1,16 @@
+{
+  "name": "Milk & Honey | Artisanal Bakery & Café",
+  "short_name": "Milk & Honey",
+  "description": "Freshly baked pastries, artisanal cakes, and premium coffee in the heart of Addis Ababa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

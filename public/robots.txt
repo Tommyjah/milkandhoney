@@ -1,0 +1,5 @@
+# Milk & Honey Bakery
+# Allow all bots to crawl
+User-agent: *
+Allow: /
+Sitemap: https://milkhoney.et/sitemap.xml
