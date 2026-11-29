@@ -15,10 +15,10 @@ const defaultImages: GalleryImage[] = [
   { id: "2", src: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=80&w=600", caption: "Honey Croissant" },
   { id: "3", src: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&q=80&w=600", caption: "Tiramisu Delight" },
   { id: "4", src: "https://images.unsplash.com/photo-1585478259715-876a6a81fc08?auto=format&fit=crop&q=80&w=600", caption: "Artisan Sourdough" },
-  { id: "5", src: "https://images.unsplash.com/photo-1512582875111-e0c198e2f5b2?auto=format&fit=crop&q=80&w=600", caption: "Espresso Latte" },
-  { id: "6", src: "https://images.unsplash.com/photo-1565299624786-5293732fre?auto=format&fit=crop&q=80&w=600", caption: "Vanilla Milkshake" },
-  { id: "7", src: "https://images.unsplash.com/photo-1512315037489-e6dc6f10e3c0?auto=format&fit=crop&q=80&w=600", caption: "Classic Mocha" },
-  { id: "8", src: "https://images.unsplash.com/photo-1590502073095-3f83e3ae9207?auto=format&fit=crop&q=80&w=600", caption: "Strawberry Smoothie" },
+  { id: "5", src: "https://images.unsplash.com/photo-1531441802565-2948024f1b22?auto=format&fit=crop&q=80&w=600", caption: "Espresso Latte" },
+  { id: "6", src: "https://images.unsplash.com/photo-1686638745403-d21193f16b2f?auto=format&fit=crop&q=80&w=600", caption: "Vanilla Milkshake" },
+  { id: "7", src: "https://images.unsplash.com/photo-1533651441215-d01c13c8c4ad?auto=format&fit=crop&q=80&w=600", caption: "Classic Mocha" },
+  { id: "8", src: "https://images.unsplash.com/photo-1485293992701-967314a7c495?auto=format&fit=crop&q=80&w=600", caption: "Strawberry Smoothie" },
 ];
 
 export default function GalleryPage() {
