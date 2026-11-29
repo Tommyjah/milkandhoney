@@ -19,12 +19,13 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Menu", href: "/menu" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
-  ];
+      { name: "Home", href: "/" },
+      { name: "Menu", href: "/menu" },
+      { name: "Catering", href: "/catering" },
+      { name: "Gallery", href: "/gallery" },
+      { name: "About", href: "/about" },
+      { name: "Contact", href: "/contact" },
+    ];
 
   return (
     <nav className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-amber-100" : "bg-transparent"}`}>
