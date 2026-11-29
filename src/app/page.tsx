@@ -1,6 +1,7 @@
 "use client";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import HandbookMenuSection from "@/components/HandbookMenuSection";
 import FeaturedProducts from "@/components/FeaturedProducts";
 import ThreePillars from "@/components/ThreePillars";
 import SignatureCakeSpotlight from "@/components/SignatureCakeSpotlight";
@@ -13,6 +14,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      <HandbookMenuSection />
       <ThreePillars />
       <FeaturedProducts />
       <SignatureCakeSpotlight />

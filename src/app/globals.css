@@ -16,6 +16,34 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Handbook menu collapsible fold state */
+/* Expanded: full height, content visible. Collapsed: compact height, the
+ * book content is replaced by a full-width café banner; the two-column
+ * spread and page controls are hidden. */
+#handbook-menu.handbook-expanded {
+  min-height: 70vh;
+}
+#handbook-menu:not(.handbook-expanded) {
+  min-height: 120px;
+}
+#handbook-menu[data-collapsed] {
+  min-height: 220px;
+}
+#handbook-menu[data-collapsed] .handbook-menu__content,
+#handbook-menu[data-collapsed] .handbook-menu__page {
+  display: none;
+}
+#handbook-menu[data-collapsed] .handbook-fold-control {
+  display: none;
+}
+
+/* Collapsible handbook fold control (positioned above everything, never
+ * blocked by the section's own layout or any overlay). */
+.handbook-fold-control {
+  position: relative;
+  z-index: 20;
+}
+
 /* Gradient Text */
 .gradient-text {
   background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #F59E0B 100%);

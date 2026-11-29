@@ -1,9 +1,25 @@
 "use client";
-import React from "react";
+import React, { useCallback } from "react";
 import { motion } from "framer-motion";
 import { ChevronRight, Play, Star } from "lucide-react";
+import Link from "next/link";
+import { useRef, type RefObject } from "react";
+import { useRouter } from "next/navigation";
 
 const Hero = () => {
+  const handbookRef = useRef<HTMLAnchorElement>(null) as RefObject<HTMLAnchorElement>;
+  const router = useRouter();
+
+  const scrollToHandbook = useCallback((e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    const section = document.getElementById("handbook-menu");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      router.push("/#handbook-menu");
+    }
+  }, [router]);
+
   return (
     <div className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden bg-[#FDFBF7]">
       {/* Background gradients */}
@@ -48,21 +64,22 @@ const Hero = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <motion.button
-                whileHover={{ scale: 1.02, x: 5 }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-amber-600 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-amber-200 hover:bg-amber-700 transition-all flex items-center justify-center gap-2"
+              <Link
+                href="#handbook-menu"
+                className="bg-amber-600 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-amber-200 hover:bg-amber-700 transition-all flex items-center justify-center gap-2 relative z-20 cursor-pointer"
+                ref={handbookRef}
+                aria-label="Explore the café handbook — Hot Drinks, Cold Drinks, Pastries, Cakes & Desserts, and Breads"
+                onClick={scrollToHandbook}
               >
                 Explore Menu <ChevronRight size={20} />
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              </Link>
+              <Link
+                href="/about"
                 className="bg-white text-gray-800 border-2 border-gray-100 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors"
               >
                 <Play size={18} className="fill-current" />
                 Our Story
-              </motion.button>
+              </Link>
             </div>
 
             {/* Social Proof */}

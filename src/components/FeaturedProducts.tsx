@@ -29,7 +29,7 @@ const featuredProducts: Product[] = [
   },
   { 
     id: "cold-icedmacchiato", 
-    name: "Honey Caramel Macchiato", 
+    name: "Strawberry Smoothie", 
     price: 95, 
     image: "https://images.unsplash.com/photo-1575159249868-df58bf5e09ec?auto=format&fit=crop&q=80&w=600", 
     category: "Cold Drinks",
@@ -49,7 +49,7 @@ const featuredProducts: Product[] = [
   },
   { 
     id: "past-cinnamon-roll", 
-    name: "Honey Cinnamon Roll", 
+    name: "Chocolate Glazed Doughnut", 
     price: 150, 
     image: "https://images.unsplash.com/photo-1609873539821-3b46e00a0313?auto=format&fit=crop&q=80&w=600", 
     category: "Pastries",

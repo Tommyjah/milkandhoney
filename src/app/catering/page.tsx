@@ -181,6 +181,12 @@ const faqs = [
 
 type EventType = "corporate" | "conference" | "wedding" | "private" | "other";
 
+import {
+  buildWhatsAppUrl,
+  buildMailtoUrl,
+  type InquiryFields,
+} from "@/lib/inquiry-links";
+
 interface QuoteFormData {
   eventType: EventType;
   guestCount: string;
@@ -218,8 +224,56 @@ export default function CateringPage() {
     setFormStatus("submitting");
     setFormError("");
 
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    console.log("Catering inquiry submitted:", formData);
+    // Validate all required fields before opening any external link.
+    const errors: Record<string, string> = {};
+    if (!formData.eventType) errors.eventType = "Please select an event type.";
+    if (!formData.guestCount) {
+      errors.guestCount = "Guest count is required.";
+    } else if (!/^\d+$/.test(formData.guestCount)) {
+      errors.guestCount = "Guest count must be a whole number.";
+    } else if (Number(formData.guestCount) < 1) {
+      errors.guestCount = "Guest count must be at least 1.";
+    } else if (Number(formData.guestCount) > 500) {
+      errors.guestCount = "Guest count cannot exceed 500.";
+    } else {
+      formData.guestCount = String(Number(formData.guestCount));
+    }
+    if (!formData.preferredDate) errors.preferredDate = "Please choose a preferred date.";
+    if (!formData.contactName) errors.contactName = "Your name is required.";
+    if (!formData.contactEmail) {
+      errors.contactEmail = "Email address is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail)) {
+      errors.contactEmail = "Enter a valid email address.";
+    }
+    if (!formData.contactPhone) {
+      errors.contactPhone = "Phone number is required.";
+    } else if (!/^[+\d][\d\s().-]{7,}$/.test(formData.contactPhone)) {
+      errors.contactPhone = "Enter a valid phone number.";
+    }
+    if (!formData.message) errors.message = "Please add a few details about your event.";
+
+    if (Object.keys(errors).length > 0) {
+      setFormError(Object.values(errors).join(" "));
+      setFormStatus("error");
+      return;
+    }
+
+    setFormError("");
+    setFormStatus("submitting");
+
+    // Open the outbound links (validated above).
+    const openOutboundLink = (url: string) => {
+      try {
+        // @ts-ignore - window.open is available in the DOM lib.
+        window.open(url, "_blank", "noopener,noreferrer");
+      } catch (err) {
+        setFormError(err instanceof Error ? err.message : String(err));
+        setFormStatus("error");
+      }
+    };
+
+    openOutboundLink(buildWhatsAppUrl(formData));
+    openOutboundLink(buildMailtoUrl(formData));
 
     setFormStatus("success");
     setFormData(initialFormData);
@@ -227,6 +281,17 @@ export default function CateringPage() {
 
   const handleChange = (field: keyof QuoteFormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  // Open outbound links (validated above). Used by the secondary email button and by handleSubmit.
+  const openOutboundLink = (url: string) => {
+    try {
+      // @ts-ignore - window.open is available in the DOM lib.
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : String(err));
+      setFormStatus("error");
+    }
   };
 
   const currentPackage = cateringPackages[activePackage];
@@ -714,7 +779,15 @@ export default function CateringPage() {
                     className="w-full bg-amber-600 text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-amber-200 hover:bg-amber-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                   >
                     {formStatus === "submitting" && <Loader2 size={20} className="animate-spin" />}
-                    {formStatus === "submitting" ? "Sending..." : "Get My Detailed Proposal →"}
+                    {formStatus === "submitting" ? "Preparing..." : "Get My Detailed Proposal →"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openOutboundLink(buildMailtoUrl(formData))}
+                    className="w-full bg-white text-gray-700 py-4 rounded-2xl font-bold text-lg border-2 border-amber-200 hover:bg-amber-50 hover:border-amber-400 transition-all flex items-center justify-center gap-3"
+                  >
+                    <Mail size={20} />
+                    Email Me This Inquiry
                   </button>
                 </div>
 
