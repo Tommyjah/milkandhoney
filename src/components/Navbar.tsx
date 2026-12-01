@@ -19,22 +19,15 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-        { name: "Home", href: "/" },
-        { name: "Menu", href: "/#handbook-menu" },
-        { name: "Catering", href: "/catering" },
-        { name: "Gallery", href: "/gallery" },
-        { name: "About", href: "/about" },
-        { name: "Contact", href: "/contact" },
-      ];
+    { name: "Home", href: "/" },
+    { name: "Menu", href: "/menu" },
+    { name: "Catering", href: "/catering" },
+    { name: "Gallery", href: "/gallery" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
+  ];
 
-    const handleMenuLinkClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
-      if (window.location.pathname === "/" && window.location.hash === "#handbook-menu") {
-        e.preventDefault();
-        window.dispatchEvent(new Event("open-handbook-menu"));
-      }
-    }, []);
-
-    return (
+  return (
     <nav className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-amber-100" : "bg-transparent"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
@@ -44,16 +37,18 @@ const Navbar = () => {
             animate={{ opacity: 1, x: 0 }}
             className="flex-shrink-0"
           >
-            <Link href="/" className="flex items-center gap-2 group">
-              {/* Official Logo */}
+            <Link href="/" className="flex items-center gap-2 group shrink-0">
+              {/* Official Logo emblem */}
               <img
                 src="/images/logo/milk-and-honey-logo.png"
                 alt="Milk & Honey Logo"
                 className="h-10 w-auto object-contain mix-blend-multiply"
               />
-              <span className="text-xl font-bold text-gray-900 tracking-tight">
-                <span className="text-amber-600">MILK & HONEY</span>
-              </span>
+              <img
+                src="/images/logo/milk-n-honey-logo.png"
+                alt="Milk & Honey Bakery & Café"
+                className="h-9 sm:h-11 w-auto object-contain shrink-0"
+              />
             </Link>
           </motion.div>
 
@@ -69,7 +64,7 @@ const Navbar = () => {
                           <Link
                             href={link.href}
                             className="px-4 py-2 rounded-xl text-gray-700 hover:text-amber-600 hover:bg-amber-50 transition-all relative group"
-                            onClick={link.name === "Menu" ? handleMenuLinkClick : undefined}
+                            onClick={link.name === "Menu" ? () => undefined : undefined}
                           >
                             {link.name}
                             <span className="absolute -bottom-1 left-3 w-0 h-0.5 bg-amber-600 transition-all group-hover:w-full" />
