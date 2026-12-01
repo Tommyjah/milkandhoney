@@ -11,14 +11,15 @@ const Hero = () => {
   const router = useRouter();
 
   const scrollToHandbook = useCallback((e?: React.MouseEvent) => {
-    if (e) e.preventDefault();
-    const section = document.getElementById("handbook-menu");
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      router.push("/#handbook-menu");
-    }
-  }, [router]);
+      if (e) e.preventDefault();
+      const section = document.getElementById("handbook-menu");
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.dispatchEvent(new Event("open-handbook-menu"));
+      } else {
+        router.push("/#handbook-menu");
+      }
+    }, [router]);
 
   return (
     <div className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden bg-[#FDFBF7]">

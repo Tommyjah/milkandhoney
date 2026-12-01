@@ -16,6 +16,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Prevent horizontal overflow on mobile */
+@media (max-width: 1023px) {
+  html, body {
+    overflow-x: hidden;
+  }
+}
+
 /* Handbook menu collapsible fold state */
 /* Expanded: full height, content visible. Collapsed: compact height, the
  * book content is replaced by a full-width café banner; the two-column
