@@ -213,6 +213,12 @@ export default function CateringSection() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-center mb-20"
         >
+          {/* Brand banner showcase */}
+          <img
+            src="/images/logo/bakery-banner.png"
+            alt="Freshly Baked, Lovingly Made — Milk & Honey Bakery, Pastry & Catering"
+            className="w-full max-h-72 rounded-2xl object-cover object-bottom shadow-lg mb-8"
+          />
           <span className="inline-block px-5 py-2 rounded-full bg-amber-100 text-amber-800 text-sm font-bold tracking-wide uppercase mb-6">
             <Sparkles size={16} className="inline-block mr-2" /> Bespoke Catering & Events
           </span>

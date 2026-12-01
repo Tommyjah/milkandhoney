@@ -45,10 +45,12 @@ const Navbar = () => {
             className="flex-shrink-0"
           >
             <Link href="/" className="flex items-center gap-2 group">
-              {/* Honeycomb Badge */}
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-200">
-                <span className="text-white font-extrabold text-lg">M&H</span>
-              </div>
+              {/* Official Logo */}
+              <img
+                src="/images/logo/milk-and-honey-logo.png"
+                alt="Milk & Honey Logo"
+                className="h-10 w-auto object-contain mix-blend-multiply"
+              />
               <span className="text-xl font-bold text-gray-900 tracking-tight">
                 <span className="text-amber-600">MILK & HONEY</span>
               </span>

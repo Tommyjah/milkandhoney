@@ -645,28 +645,28 @@ export default function HandbookMenuSection() {
                 </p>
               </div>
 
-              {/* Expand Handbook button */}
-                            <div className="relative z-10 text-center pb-5">
-                              <button
-                                type="button"
-                                onClick={handleExpand}
-                                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-amber-500 text-white font-bold text-base hover:bg-amber-400 transition-all hover:scale-105 shadow-lg shadow-amber-500/30 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-amber-950"
-                              >
-                                <svg
-                                  width="18"
-                                  height="18"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="2.5"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                >
-                                  <polyline points="9 18 15 12 9 6" />
-                                </svg>
-                                Expand Handbook
-                              </button>
-                            </div>
+              {/* Expand Handbook button (collapsed state only) */}
+              <div className="relative z-10 text-center pb-5">
+                <button
+                  type="button"
+                  onClick={handleExpand}
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-amber-500 text-white font-bold text-base hover:bg-amber-400 transition-all hover:scale-105 shadow-lg shadow-amber-500/30 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-amber-950"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                  Expand Handbook
+                </button>
+              </div>
             </div>
           ) : (
             <>
@@ -774,56 +774,34 @@ export default function HandbookMenuSection() {
         </div>
 
         {/* Collapsible fold control — always above everything, never blocked by
-                 * the section's own layout, an overlay, or a fixed height. */}
-                {!isCollapsed ? (
-                  <div className="mt-8 text-center relative z-20">
-                    <button
-                      type="button"
-                      onClick={handleCollapse}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gray-100 text-gray-700 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 transition-all font-semibold cursor-pointer"
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                      Collapse Handbook
-                    </button>
-                  </div>
-                ) : (
-                  <div className="mt-8 text-center relative z-20">
-                    <button
-                      type="button"
-                      onClick={handleExpand}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-100 text-amber-800 hover:bg-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 transition-all font-semibold cursor-pointer"
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                      Expand Handbook
-                    </button>
-                  </div>
-                )}
+         * the section's own layout, an overlay, or a fixed height. */}
+        {!isCollapsed && (
+          <div className="mt-8 text-center relative z-20">
+            <button
+              type="button"
+              onClick={handleCollapse}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gray-100 text-gray-700 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 transition-all font-semibold cursor-pointer"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+              Collapse Handbook
+            </button>
+          </div>
+        )}
 
-                {/* Collapsible fold control — always above everything, never blocked by
-                 * the section's own layout, an overlay, or a fixed height. */}
-                <div className="handbook-fold-control mt-8 text-center">
+        {/* Collapsible fold control — always above everything, never blocked by
+         * the section's own layout, an overlay, or a fixed height. */}
+        <div className="handbook-fold-control mt-8 text-center">
           <a
             href="/menu"
             className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-amber-700 transition-colors tracking-wide"

@@ -48,7 +48,12 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           <div className="lg:col-span-2">
             <h2 className="text-3xl font-bold mb-6 text-amber-400 flex items-center gap-2">
-              <span className="text-4xl">🍯</span> MILK & HONEY
+              <img
+                src="/images/logo/milk-and-honey-logo.png"
+                alt="Milk & Honey Logo"
+                className="h-14 w-auto object-contain rounded-lg bg-white/95 p-1.5"
+              />
+              MILK & HONEY
             </h2>
             <p className="text-gray-400 leading-relaxed max-w-xs mb-8">
               Artisanal bakery and café in the heart of Addis Ababa.
