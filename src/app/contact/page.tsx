@@ -5,6 +5,8 @@ import { useState } from "react";
 import { MapPin, Phone, Mail, Clock, MessageCircle, Send, Star } from "lucide-react";
 import { siInstagram, siTripadvisor } from "simple-icons";
 import SimpleIcon from "@/components/SimpleIcon";
+import { BRANCHES } from "@/lib/branches";
+import { BranchSelector } from "@/components/branch-selector";
 
 // --- Social brand icons (official brand vector glyphs, 24x24 viewBox) ---
 
@@ -85,6 +87,7 @@ export default function ContactPage() {
     message: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [selectedBranch, setSelectedBranch] = useState("lebuMebrat");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

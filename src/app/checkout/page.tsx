@@ -1,5 +1,6 @@
 "use client";
 import Navbar from "@/components/Navbar";
+import { BranchSelector } from "@/components/branch-selector";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
@@ -14,7 +15,8 @@ export default function CheckoutPage() {
     phone: "",
     address: "",
     city: "Addis Ababa",
-    paymentMethod: "stripe" as "stripe" | "cod",
+    branch: "",
+    paymentMethod: "stripe" as "stripe" | "cod" | "chapa",
     cardNumber: "",
     expiry: "",
     cvv: "",
@@ -40,6 +42,7 @@ export default function CheckoutPage() {
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = "Invalid email";
       if (!formData.phone.trim()) newErrors.phone = "Phone is required";
       if (!formData.address.trim()) newErrors.address = "Address is required";
+      if (!formData.branch.trim()) newErrors.branch = "Branch is required";
     }
     if (step === 2) {
       if (!formData.paymentMethod) newErrors.paymentMethod = "Please select a payment method";
@@ -63,9 +66,52 @@ export default function CheckoutPage() {
     setCurrentStep(currentStep - 1);
   };
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     setProcessing(true);
-    // Simulate payment processing
+    setErrors({});
+
+    if (formData.paymentMethod === "chapa") {
+      try {
+        const [first_name, ...last_name_parts] = formData.name.split(" ");
+        const response = await fetch("/api/chapa/initialize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            amount: total,
+            email: formData.email,
+            first_name,
+            last_name: last_name_parts.join(" "),
+            phone_number: formData.phone,
+            tx_ref: `tx_${Date.now()}`,
+            branch: formData.branch,
+          }),
+        });
+        
+        const data = await response.json();
+        const checkoutUrl = data.data?.checkout_url || data.checkout_url;
+        
+        if (data.status === "success" && checkoutUrl) {
+          window.location.href = checkoutUrl;
+          return;
+        } else {
+          const errorMessage =
+            typeof data.message === "string"
+              ? data.message
+              : data.message
+              ? JSON.stringify(data.message)
+              : data.error || "Failed to initialize payment";
+          setErrors({ paymentMethod: errorMessage });
+          setProcessing(false);
+          return;
+        }
+      } catch (err) {
+        setErrors({ paymentMethod: "Network error. Please try again." });
+        setProcessing(false);
+        return;
+      }
+    }
+
+    // Simulate payment processing for others
     setTimeout(() => {
       setProcessing(false);
       setOrderPlaced(true);
@@ -154,9 +200,7 @@ export default function CheckoutPage() {
         ) : (
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-3 gap-8">
-              {/* Cart Summary */}
               <div className="md:col-span-2 space-y-6">
-                {/* Steps */}
                 <div className="flex gap-4">
                   {steps.map((step, i) => (
                     <div key={step.num} className="flex items-center flex-1">
@@ -176,7 +220,6 @@ export default function CheckoutPage() {
                   ))}
                 </div>
 
-                {/* Step Content */}
                 <div className="bg-white rounded-3xl shadow-sm border border-orange-50 p-8">
                   {currentStep === 1 && (
                     <div className="space-y-6">
@@ -224,61 +267,41 @@ export default function CheckoutPage() {
                         />
                         {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
                       </div>
+                      <div>
+                        <label className="block text-sm font-bold text-gray-700 mb-2">Pick-up Branch</label>
+                        <BranchSelector
+                          value={formData.branch}
+                          onChange={(val) => setFormData({ ...formData, branch: val })}
+                        />
+                        {errors.branch && <p className="text-red-500 text-sm mt-1">{errors.branch}</p>}
+                      </div>
                     </div>
                   )}
 
                   {currentStep === 2 && (
                     <div className="space-y-6">
-                      <div className="grid sm:grid-cols-2 gap-6">
-                        <div>
-                          <label className="block text-sm font-bold text-gray-700 mb-2">Full Name</label>
-                          <input
-                            type="text"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className={`${inputClass} ${errors.name ? errorClass : ""}`}
-                            placeholder="John Doe"
-                          />
-                          {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
-                        </div>
-                        <div>
-                          <label className="block text-sm font-bold text-gray-700 mb-2">Phone</label>
-                          <input
-                            type="tel"
-                            value={formData.phone}
-                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                            className={`${inputClass} ${errors.phone ? errorClass : ""}`}
-                            placeholder="+251 9XX XXX XXX"
-                          />
-                          {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-2">Email</label>
-                        <input
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className={`${inputClass} ${errors.email ? errorClass : ""}`}
-                          placeholder="john@example.com"
-                        />
-                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-gray-700 mb-2">Address</label>
-                        <input
-                          type="text"
-                          value={formData.address}
-                          onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                          className={`${inputClass} ${errors.address ? errorClass : ""}`}
-                          placeholder="123 Main Street, Addis Ababa"
-                        />
-                        {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
-                      </div>
-
                       <div>
                         <label className="block text-sm font-bold text-gray-700 mb-2">Payment Method</label>
-                        <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 gap-4">
+                          <button
+                            type="button"
+                            onClick={() => setFormData({ ...formData, paymentMethod: "chapa" })}
+                            className={`p-4 rounded-2xl border-2 transition-all ${
+                              formData.paymentMethod === "chapa"
+                                ? "border-amber-600 bg-amber-50"
+                                : "border-gray-200 hover:border-gray-300"
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center">
+                                <CreditCard size={20} className="text-orange-600" />
+                              </div>
+                              <div>
+                                <p className="font-semibold">Chapa (Telebirr, CBE Birr, Cards)</p>
+                                <p className="text-xs text-gray-500">Pay securely via Chapa</p>
+                              </div>
+                            </div>
+                          </button>
                           <button
                             type="button"
                             onClick={() => setFormData({ ...formData, paymentMethod: "stripe" })}
@@ -376,7 +399,7 @@ export default function CheckoutPage() {
                             <p className="flex justify-between"><span className="text-gray-500">Email:</span><span className="font-medium">{formData.email}</span></p>
                             <p className="flex justify-between"><span className="text-gray-500">Phone:</span><span className="font-medium">{formData.phone}</span></p>
                             <p className="flex justify-between"><span className="text-gray-500">Address:</span><span className="font-medium">{formData.address}</span></p>
-                            <p className="flex justify-between"><span className="text-gray-500">City:</span><span className="font-medium">{formData.city}</span></p>
+                            <p className="flex justify-between"><span className="text-gray-500">Branch:</span><span className="font-medium">{formData.branch}</span></p>
                             <p className="flex justify-between"><span className="text-gray-500">Payment:</span><span className="font-medium capitalize">{formData.paymentMethod}</span></p>
                           </div>
                         </div>
@@ -411,7 +434,6 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
-                  {/* Navigation Buttons */}
                   <div className="flex justify-between pt-6">
                     {currentStep > 1 && (
                       <button
@@ -449,7 +471,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Cart Items */}
               <div className="bg-white rounded-3xl shadow-sm border border-orange-50 p-8 h-fit">
                 <h3 className="text-xl font-bold text-gray-900 mb-6">Your Cart</h3>
                 {items.length === 0 ? (

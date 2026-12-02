@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, ChevronRight } from "lucide-react";
 import { siInstagram, siTripadvisor } from "simple-icons";
 import SimpleIcon from "@/components/SimpleIcon";
+import { BRANCHES } from "@/lib/branches";
 
 // Social brand icons
 const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -87,7 +88,10 @@ export default function Footer() {
             <ul className="space-y-4 text-gray-400">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-amber-400 shrink-0 mt-0.5" />
-                <span>DMC Holding Building, Lebu Mebrat<br />Addis Ababa, Ethiopia</span>
+                <span>
+                  {BRANCHES.lebuMebrat.address}<br />
+                  {BRANCHES.summit.address}
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-amber-400 shrink-0" />
