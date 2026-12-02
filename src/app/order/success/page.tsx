@@ -3,13 +3,16 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState, Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import { BRANCHES } from "@/lib/branches";
+import { useCart } from "@/context/CartContext";
 
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const tx_ref = searchParams.get("tx_ref");
+  const { clearCart } = useCart();
   const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [orderDetails, setOrderDetails] = useState({
+    reference: "",
     branch: "",
     name: "",
     email: "",
@@ -32,15 +35,21 @@ function OrderSuccessContent() {
 
         if (data.status === "success") {
           setPaymentStatus("Payment successful!");
-          const branchId = data.meta?.branch;
-          const branch = Object.values(BRANCHES).find((b) => b.id === branchId);
+          clearCart();
+          const tx = data.data || {};
+          const branchId = tx.meta?.branch || data.meta?.branch;
+          const branch = Object.values(BRANCHES).find(
+            (b) => b.id === branchId || b.name === branchId
+          );
+          const fullName = [tx.first_name, tx.last_name].filter(Boolean).join(" ");
           setOrderDetails({
-            branch: branch?.name || "Lebu Mebrat",
-            name: data.customer?.first_name || "Customer",
-            email: data.customer?.email || "customer@example.com",
-            phone: data.customer?.phone_number || "N/A",
-            total: data.amount || "0",
-            items: data.meta?.items || [],
+            reference: tx.reference || tx_ref || "",
+            branch: branch?.name || branchId || "Lebu Mebrat",
+            name: fullName || tx.customer?.first_name || "Customer",
+            email: tx.email || tx.customer?.email || "customer@example.com",
+            phone: tx.phone_number || tx.customer?.phone_number || "N/A",
+            total: String(tx.amount ?? data.amount ?? "0"),
+            items: tx.meta?.items || data.meta?.items || [],
           });
         } else {
           setPaymentStatus("Payment verification failed.");
@@ -82,6 +91,12 @@ function OrderSuccessContent() {
               </div>
 
               <div className="border-t border-gray-100 pt-4 space-y-2">
+                {orderDetails.reference && (
+                  <p className="flex justify-between">
+                    <span className="text-gray-500">Reference</span>
+                    <span className="text-gray-900 font-mono text-sm">{orderDetails.reference}</span>
+                  </p>
+                )}
                 <p className="flex justify-between">
                   <span className="text-gray-500">Customer</span>
                   <span className="text-gray-900">{orderDetails.name}</span>
